@@ -77,7 +77,8 @@ module CarrierWave
           if @uploader.asset_host
             "#{@uploader.asset_host}/#{path}"
           else
-            uri = @connection.generate_uri(CGI.escape(path))
+            escaped_path = path.split('/').map { |segment| CGI.escape(segment) }.join('/')
+            uri = @connection.generate_uri(escaped_path)
             if sign_url?(options)
               @signer.signed_uri(uri, false, { permissions: 'r',
                                                resource: 'b',
